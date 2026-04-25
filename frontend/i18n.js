@@ -15,7 +15,7 @@ const resources = {
       "input_act": "Activity (e.g., '12V Microgrid Install')",
       "input_val": "Value (USD)",
       "btn_micro": "Log Microgrid",
-      "btn_digital": "Log Digital/Voice",
+      "btn_digital": "Log Digital",
       "sys_log": "System Log:"
     }
   },
@@ -32,7 +32,7 @@ const resources = {
       "input_act": "Actividad (ej. 'Instalación Microred 12V')",
       "input_val": "Valor (USD)",
       "btn_micro": "Reg. Microred",
-      "btn_digital": "Reg. Digital/Voz",
+      "btn_digital": "Reg. Digital",
       "sys_log": "Registro del Sistema:"
     }
   }
@@ -40,7 +40,7 @@ const resources = {
 
 i18n.use(initReactI18next).init({
   resources,
-  lng: 'es-VE', // Default to Venezuelan Spanish
+  lng: 'es-VE',
   fallbackLng: 'en',
   interpolation: { escapeValue: false }
 });

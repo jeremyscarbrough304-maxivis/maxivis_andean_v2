@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, Text, View, TouchableOpacity, ScrollView, TextInput, ActivityIndicator } from 'react-native';
+import { SafeAreaView, Text, View, TouchableOpacity, ScrollView, TextInput } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import './i18n';
 
@@ -40,7 +40,7 @@ export default function App() {
       await response.json();
       setStatus(`Logged: ${sector}`);
       setPayload(''); setUsdValue('');
-      fetchStats(); // Refresh dashboard
+      fetchStats();
     } catch (error) { setStatus('Transmission Failed.'); }
   };
   return (
@@ -54,25 +54,17 @@ export default function App() {
         </View>
         <Text style={{ color: '#555', fontSize: 12, marginBottom: 20 }}>{t('gov')}</Text>
 
-        {/* DASHBOARD SECTION */}
         <View style={{ backgroundColor: '#111', padding: 16, borderRadius: 12, marginBottom: 24, borderWidth: 1, borderColor: '#333' }}>
           <Text style={{ color: '#0f0', fontSize: 14, fontWeight: 'bold', letterSpacing: 1, marginBottom: 10 }}>{t('dashboard')}</Text>
           <Text style={{ color: '#aaa', fontSize: 12 }}>{t('tev')}</Text>
           <Text style={{ color: '#fff', fontSize: 36, fontWeight: '900', marginBottom: 16 }}>${stats.total.toFixed(2)}</Text>
           
           <Text style={{ color: '#777', fontSize: 12, marginBottom: 8, textTransform: 'uppercase' }}>{t('equity')}</Text>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
-            <Text style={{ color: '#ccc' }}>{t('trust')}</Text><Text style={{ color: '#0f0', fontWeight: 'bold' }}>${stats.core.toFixed(2)}</Text>
-          </View>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
-            <Text style={{ color: '#ccc' }}>{t('kairos')}</Text><Text style={{ color: '#0f0', fontWeight: 'bold' }}>${stats.kairos.toFixed(2)}</Text>
-          </View>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <Text style={{ color: '#ccc' }}>{t('maddie')}</Text><Text style={{ color: '#0f0', fontWeight: 'bold' }}>${stats.maddie.toFixed(2)}</Text>
-          </View>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}><Text style={{ color: '#ccc' }}>{t('trust')}</Text><Text style={{ color: '#0f0', fontWeight: 'bold' }}>${stats.core.toFixed(2)}</Text></View>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}><Text style={{ color: '#ccc' }}>{t('kairos')}</Text><Text style={{ color: '#0f0', fontWeight: 'bold' }}>${stats.kairos.toFixed(2)}</Text></View>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={{ color: '#ccc' }}>{t('maddie')}</Text><Text style={{ color: '#0f0', fontWeight: 'bold' }}>${stats.maddie.toFixed(2)}</Text></View>
         </View>
 
-        {/* INPUT SECTION */}
         <TextInput style={{ backgroundColor: '#1a1a1a', color: '#fff', padding: 16, borderRadius: 8, marginBottom: 12, borderWidth: 1, borderColor: '#333' }} placeholder={t('input_act')} placeholderTextColor="#666" value={payload} onChangeText={setPayload} />
         <TextInput style={{ backgroundColor: '#1a1a1a', color: '#fff', padding: 16, borderRadius: 8, marginBottom: 16, borderWidth: 1, borderColor: '#333' }} placeholder={t('input_val')} placeholderTextColor="#666" keyboardType="numeric" value={usdValue} onChangeText={setUsdValue} />
 
